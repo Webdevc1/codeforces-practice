@@ -1,0 +1,9 @@
+{
+  "name": "codeforces-practice",
+  "version": "0.1.0",
+  "description": "Your Codeforces questions with a timer, hints and a submit button",
+  "main": "main.js",
+  "private": true,
+  "scripts": { "start": "electron .", "test": "node --test" },
+  "devDependencies": { "electron": "45.8.2" }
+}

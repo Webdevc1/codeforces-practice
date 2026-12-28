@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'">
+<title>Codeforces Practice</title>
+<link rel="stylesheet" href="cm/codemirror.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header id="top">
+  <button class="icon" id="home" title="All questions" aria-label="All questions"><svg viewBox="0 0 20 20"><path d="M3 5h14M3 10h14M3 15h9"/></svg></button>
+  <button class="icon" id="reload" title="Reload the question (F5)" aria-label="Reload the question" disabled><svg viewBox="0 0 20 20"><path d="M16 10a6 6 0 1 1-2-4.5M16 3v4h-4"/></svg></button>
+  <form id="go"><input id="address" type="text" spellcheck="false" autocomplete="off" aria-label="Codeforces link or number" placeholder="Paste a Codeforces link, or type a number like 4A"></form>
+  <button id="codeBtn" aria-expanded="true" aria-controls="panel" disabled>My code</button>
+</header>
+<div id="busy" hidden></div>
+<div id="note" role="status" hidden><span></span><button id="noteBack" hidden>Back to the question</button><button id="noteX" class="plain">Close</button></div>
+
+<section id="info" aria-label="About this question" hidden>
+  <h1 id="infoName"></h1>
+  <dl id="facts"></dl>
+  <button id="topicsBtn">Show topics</button>
+</section>
+
+<main id="stage">
+  <section id="slot">
+    <div id="start">
+      <h1>What are we solving?</h1>
+      <section id="account" aria-label="Your Codeforces account">
+        <div id="linkBox">
+          <form id="linkForm"><input id="handle" type="text" spellcheck="false" autocomplete="off" aria-label="Codeforces username or profile link" placeholder="Your Codeforces username or profile link"><button class="main" id="linkBtn">Link my account</button></form>
+          <p>Only your username, no password. When you submit, your code is checked here first. Then Codeforces opens in your own browser with your code copied, and the result shows up here.</p>
+          <p>Do you have a Codeforces password, not a Google sign-in? Then you can <button type="button" class="plain" id="signIn">sign in here</button> and submit without leaving the app.</p>
+        </div>
+        <div id="linked" hidden><p id="who"></p><button id="refresh">Refresh</button><button id="unlink" class="plain">Unlink</button></div>
+        <p id="accountNote" role="status" hidden></p>
+      </section>
+      <div id="tabs" role="tablist" aria-label="Question lists">
+        <button role="tab" data-tab="mine">My list</button><button role="tab" data-tab="next">Near my level</button><button role="tab" data-tab="tried">Tried, not solved</button><button role="tab" data-tab="all">All questions</button>
+      </div>
+      <div id="filters" hidden>
+        <input id="search" type="text" spellcheck="false" autocomplete="off" aria-label="Search all questions" placeholder="Search by name, number or topic">
+        <select id="rating" aria-label="Difficulty"><option value="">Any difficulty</option></select>
+        <label class="check"><input type="checkbox" id="hideSolved" checked> Hide solved</label>
+      </div>
+      <p id="score"></p>
+      <ul id="list"></ul>
+      <button id="more" hidden>Show more</button>
+      <div id="addedWrap" hidden><h2>Also opened by you</h2><ul id="added"></ul></div>
+    </div>
+  </section>
+  <aside id="panel" hidden>
+    <div class="row">
+      <div id="views" role="tablist" aria-label="Code or answer"><button role="tab" id="codeTab" aria-selected="true" aria-controls="codeView">My code</button><button role="tab" id="answerTab" aria-selected="false" aria-controls="answerView">Answer</button></div>
+      <span class="gap"></span>
+      <select id="model" aria-label="Which Claude checks and answers" title="Which Claude checks your code and writes answers. Opus is more careful, but slower and uses more of your limit."><option value="sonnet">Sonnet</option><option value="opus">Opus</option></select>
+      <select id="lang" aria-label="Language"><option value="cpp">C++</option><option value="python">Python</option><option value="java">Java</option></select>
+    </div>
+    <div id="codeView">
+      <div id="editor"></div>
+      <section id="review" aria-label="What is right or wrong" hidden>
+        <div id="reviewHead"><h2 id="verdict"></h2><button id="reviewX" class="plain">Close</button></div>
+        <div id="reviewBody"></div>
+      </section>
+      <div id="result" role="status" hidden><p id="resultText"></p><button id="resultLink" class="plain" hidden>See it on Codeforces</button><button id="anyway" hidden>Submit anyway</button><button id="nextUp" hidden>Next question</button></div>
+      <div class="row"><button id="tidy" title="Straighten the indentation of all your code (Shift+Alt+F)">Tidy up</button><span id="tries"></span><span class="gap"></span><button id="check" title="Is it right? Runs your code and lets Claude read it (Ctrl+Shift+Enter)">Check my code</button><button id="submit" class="main" title="Check it first, then send it to Codeforces (Ctrl+Enter)">Submit</button></div>
+    </div>
+    <div id="answerView" hidden>
+      <div id="answerBody"></div>
+      <div id="answerCode"></div>
+      <div class="row"><span id="answerFoot"></span><span class="gap"></span><button id="answerAgain" hidden>Write it again</button><button id="answerCopy">Copy the code</button></div>
+    </div>
+  </aside>
+</main>
+
+<section id="hints" aria-label="Hints" hidden>
+  <ol id="hintList"></ol>
+  <button id="hintsX" class="plain">Close</button>
+</section>
+
+<footer id="deck" hidden>
+  <nav id="strip" aria-label="Questions"></nav>
+  <div id="controls">
+    <button id="play" class="main" title="Pause or go on (Ctrl+Space)" aria-label="Pause the timer"><svg viewBox="0 0 20 20"><path id="playShape" d="M5 3.5h3.6v13H5zM11.4 3.5H15v13h-3.6z"/></svg></button>
+    <output id="clock" aria-label="Timer">30:00</output>
+    <span id="clockNote"></span>
+    <select id="limit" aria-label="Timer length">
+      <option value="0">Count up</option><option value="10">10 minutes</option><option value="15">15 minutes</option><option value="20">20 minutes</option><option value="30">30 minutes</option><option value="45">45 minutes</option><option value="60">1 hour</option>
+    </select>
+    <button id="again">Start over</button>
+    <span class="gap"></span>
+    <button id="hintBtn" aria-expanded="false" aria-controls="hints" title="Get a hint (Ctrl+H)">Give me a hint</button>
+    <button id="answerBtn">Show the answer</button>
+  </div>
+</footer>
+<script src="cm/codemirror.js"></script>
+<script src="cm/clike.js"></script>
+<script src="cm/python.js"></script>
+<script src="cm/closebrackets.js"></script>
+<script src="cm/matchbrackets.js"></script>
+<script type="module" src="app.js"></script>
+</body>
+</html>

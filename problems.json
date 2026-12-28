@@ -1,0 +1,58 @@
+[
+ {"id":"2283A","name":"Numbers on the Board","time":"2 seconds","memory":"512 MB","rating":800,"round":"Educational Codeforces Round 196","topics":["greedy","math","two pointers"],"hints":[
+  "A number standing alone is always beautiful, so there is always an answer. Call the sum of the whole board S. If x ends up as the beautiful number, what do the erased numbers have to add up to?",
+  "The erased numbers plus x add up to exactly S. So you want the smallest group of numbers from the board whose sum is S. The answer is the size of that group minus 1.",
+  "Take the biggest numbers first: r, r-1, r-2, and so on until their sum is at least S. If S is negative, mirror the board first: l and r become -r and -l."]},
+ {"id":"2283B","name":"Rhythmic String","time":"2 seconds","memory":"512 MB","rating":800,"round":"Educational Codeforces Round 196","topics":["brute force","number theory"],"hints":[
+  "Let x be the smallest number you keep. The first 1 is at position x. If the string is rhythmic, where does the next 1 have to be?",
+  "The 1s can only sit at x, 2x, 3x and so on. So every number you keep must be a multiple of the smallest one.",
+  "Try each number as the smallest and count how many numbers in the array it divides. All the n together are at most 5000, so checking every pair is fast enough. Remove everything the best one doesn't divide."]},
+ {"id":"2285A","name":"Composite Permutation","time":"1 second","memory":"256 MB","rating":800,"round":"Codeforces Round 1135 (Div. 2)","topics":["constructive algorithms","math"],"hints":[
+  "Look at position 1. The product there is just p1. What does that say about p1, and which values of n can't work because of it?",
+  "The smallest composite number is 4, so n below 4 gives -1. For the other positions: what is the product if you simply put i at position i?",
+  "i times i is composite for every i from 2 up. Only position 1 is broken, and one swap repairs it."]},
+ {"id":"2292A","name":"Picnic for Two","time":"1 second","memory":"256 MB","rating":null,"round":"Codeforces Round 1138 (Div. 3)","topics":["implementation","math"],"hints":[
+  "There are at most 22 slices. Do you need a formula, or can you just act it out?",
+  "Keep one array for strawberries and one for blueberries. Start at slice 0 and step around the circle until you land on a slice you already marked.",
+  "Count the slices marked in both arrays. Want the formula too? Stepping by a reaches exactly the multiples of gcd(a, l)."]},
+ {"id":"2292B","name":"Grapefruit Juice","time":"2 seconds","memory":"256 MB","rating":null,"round":"Codeforces Round 1138 (Div. 3)","topics":["greedy","sortings"],"hints":[
+  "Say you've decided to make exactly g juices. Which fruits would you give up for them?",
+  "The g times k least tasty ones. Sort the fruits, and only g is left to choose.",
+  "Try every g from 0 up to n / k. With prefix sums over the sorted array, each total takes one step. The answer needs a 64-bit type (long long)."]},
+ {"id":"2275A","name":"In Search of Convenience","time":"1 second","memory":"256 MB","rating":800,"round":"Codeforces Round 1125 (Div. 3)","topics":["geometry","implementation"],"hints":[
+  "Any point that fits is accepted, so you don't have to match the sample. Which one is the easiest to find?",
+  "The distance is R when dx² + dy² = R². What is the simplest dx and dy that make this true?",
+  "Move along one axis only, so one of the two differences is 0."]},
+ {"id":"2275B","name":"Did Not Go to Print","time":"2 seconds","memory":"256 MB","rating":800,"round":"Codeforces Round 1125 (Div. 3)","topics":["data structures","implementation"],"hints":[
+  "The printer always takes the topmost document from its memory: last in, first out. Which data structure does that?",
+  "Go through the commands and mark a document at the moment it is printed. Careful with command 2: when the memory isn't empty, an older document gets printed. What happens to document i then?",
+  "Command 1 pushes i on a stack. Command 2 pops the top and marks it, or marks i if the stack is empty. Command 3 marks i. At the end, print every unmarked number."]},
+ {"id":"2278A","name":"Fraction and Six","time":"1 second","memory":"256 MB","rating":800,"round":"Codeforces Round 1131 (Div. 3)","topics":["implementation","sortings","strings"],"hints":[
+  "The order of the letters doesn't matter, because equal letters above and below cancel out. What is the only thing you need to know about each letter?",
+  "For each letter, take how often it's in p minus how often it's in q. What must these 26 numbers be if only s, i and x are left on top?",
+  "Exactly 1 for s, i and x, and exactly 0 for all others. A negative number means a letter is stuck at the bottom, so that is a NO too."]},
+ {"id":"2278B","name":"Stakes and Shapes","time":"2 seconds","memory":"256 MB","rating":800,"round":"Codeforces Round 1131 (Div. 3)","topics":["constructive algorithms","greedy"],"hints":[
+  "You don't know the order of Alice's moves. Which kind of plan gives Bob the same result for every order?",
+  "Play the same move in every round. Then only x, y and z matter. Write down Bob's wins minus Alice's wins for all Rock, all Scissors and all Paper.",
+  "All Rock gives y - z, all Scissors gives z - x, all Paper gives x - y. Add the three together. What does that tell you about the best one?"]},
+ {"id":"2266A","name":"Good Contest","time":"1 second","memory":"256 MB","rating":800,"round":"Codeforces Round 1122 (Div. 3)","topics":["greedy"],"hints":[
+  "Turn it around. The fewest weak people means the most people who solved all three problems.",
+  "Only a1 people solved problem 1, a2 solved problem 2 and a3 solved problem 3. How many people can be in all three groups at most?",
+  "At most the smallest of the three numbers, and you can always reach that. Everyone else is weak."]},
+ {"id":"2266B","name":"Three Piles (stone game)","time":"1 second","memory":"256 MB","rating":800,"round":"Codeforces Round 1122 (Div. 3)","topics":["games","greedy","math"],"hints":[
+  "Only the difference d = a - b matters. In which direction does d move when Alice takes stones? And when Bob does?",
+  "If Bob never takes anything, where can d end up? Look at the two ends of that range.",
+  "Alice picks between two plans: take nothing, or take all c stones in her first move. Bob can't make either one worse for her when it's the better one."]},
+ {"id":"2290A","name":"Three Piles (one move)","time":"1 second","memory":"256 MB","rating":null,"round":"Codeforces Round 1134 (Div. 4)","topics":["implementation","math"],"hints":[
+  "Moving a stone doesn't change the total. One pile gives, one pile gets, and one isn't touched. What does the untouched pile tell you?",
+  "All three must end up as big as the untouched pile. With a ≤ b ≤ c, which pile is the untouched one?",
+  "It's b. So a must be one too small and c one too big. Three equal piles are a NO, because you have to make the move."]},
+ {"id":"2290B","name":"Stubborn Pen","time":"2 seconds","memory":"256 MB","rating":null,"round":"Codeforces Round 1134 (Div. 4)","topics":["implementation","strings"],"hints":[
+  "Act it out. Keep the pen's current color in a variable. Which color does it have at the start?",
+  "Before each letter, compare the pen with the letter. If they differ, that costs one switch. Then write the letter, and don't forget what the pen does by itself afterwards.",
+  "You never have a choice, so the switches you count are already the minimum. After writing a letter, the pen always has the other color."]},
+ {"id":"2290C","name":"Books on a Shelf","time":"2 seconds","memory":"256 MB","rating":null,"round":"Codeforces Round 1134 (Div. 4)","topics":["constructive algorithms","greedy","sortings"],"hints":[
+  "Seen from the left, the visible books get strictly taller. So how many books of the same height can you see from the left? And from both ends together?",
+  "At most two of each height: one from the left and one from the right. So no row can beat the sum of min(count, 2) over all heights. Now build a row that reaches it.",
+  "Build a mountain: one of each height going up on the left, all of the tallest in the middle, and a second one of each height going down on the right. Put any extra copies next to one of the same height."]}
+]

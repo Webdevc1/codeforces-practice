@@ -1,0 +1,22 @@
+import math
+
+for _ in range(int(input())):
+    l,r=map(int, input().split())
+    L=[]
+    c=0
+    for i in range(l,r+1):
+        L.append(i)
+        c=c+1
+    j=c-1, summer=0
+    for i in range(c//2+1):
+        summer=L[i]+L[j]
+        j=j-1
+    done=false
+    for i in L:
+       if(summer==i):
+           done=true
+           break
+     if done:
+        print(0)
+    else:
+        print(c-1)

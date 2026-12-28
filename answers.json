@@ -1,0 +1,177 @@
+{
+ "2283A": {
+  "idea": "If x is the beautiful number at the end, the erased numbers plus x add up to S, the sum of the whole board. So you look for the smallest group of numbers whose sum is S. All of that group except one gets erased.",
+  "steps": [
+   "Add up all numbers from l to r. Call it S.",
+   "If S is negative, mirror the board: l and r become -r and -l, and S becomes -S. The answer stays the same.",
+   "Take the biggest numbers first (r, r-1, r-2, ...) and count them until their sum is at least S.",
+   "Print the count minus 1."
+  ],
+  "why": "With fewer numbers you can't reach S, because you already took the biggest ones. With exactly that many you can hit S precisely: swapping a number for one that is 1 smaller lowers the sum by 1, so every sum between the smallest and the biggest possible one can be made.",
+  "time": "At most 201 numbers per test and 10,000 tests, so about 2 million steps.",
+  "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    int t;\n    cin >> t;\n    while (t--) {\n        int l, r;\n        cin >> l >> r;\n        int S = 0;\n        for (int v = l; v <= r; v++) S += v;\n        if (S < 0) {                 // mirror the board\n            int oldL = l;\n            l = -r;\n            r = -oldL;\n            S = -S;\n        }\n        int sum = 0, taken = 0;\n        for (int v = r; v >= l; v--) {   // biggest numbers first\n            sum += v;\n            taken++;\n            if (sum >= S) break;\n        }\n        cout << taken - 1 << \"\\n\";   // all of them except the beautiful one\n    }\n}\n",
+  "python": "import sys\ninput = sys.stdin.readline\n\nfor _ in range(int(input())):\n    l, r = map(int, input().split())\n    S = sum(range(l, r + 1))\n    if S < 0:                        # mirror the board\n        l, r, S = -r, -l, -S\n    total = 0\n    taken = 0\n    for v in range(r, l - 1, -1):    # biggest numbers first\n        total += v\n        taken += 1\n        if total >= S:\n            break\n    print(taken - 1)                 # all of them except the beautiful one\n"
+ },
+ "2283B": {
+  "idea": "In a rhythmic string the 1s sit at x, 2x, 3x and so on, where x is the smallest number you kept. So every kept number must be a multiple of the smallest one.",
+  "steps": [
+   "Try each number of the array as the smallest one you keep.",
+   "Count how many numbers in the array it divides (itself included).",
+   "Take the best count. Everything else has to go, so the answer is n minus that count."
+  ],
+  "why": "The first 1 is at x, so the first period has its only 1 there. Position 2x is a 1 as well, and that forces the period to be x. A number that isn't a multiple of x would put a 1 in the wrong place.",
+  "time": "All n together are at most 5000, so checking every pair is at most 25 million steps.",
+  "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    int t;\n    cin >> t;\n    while (t--) {\n        int n;\n        cin >> n;\n        vector<int> a(n);\n        for (int &x : a) cin >> x;\n        int best = 0;\n        for (int smallest : a) {\n            int keep = 0;\n            for (int x : a)\n                if (x % smallest == 0) keep++;   // fits the rhythm\n            best = max(best, keep);\n        }\n        cout << n - best << \"\\n\";\n    }\n}\n",
+  "python": "import sys\ninput = sys.stdin.readline\n\nfor _ in range(int(input())):\n    n = int(input())\n    a = list(map(int, input().split()))\n    best = 0\n    for smallest in set(a):\n        keep = 0\n        for x in a:\n            if x % smallest == 0:    # fits the rhythm\n                keep += 1\n        best = max(best, keep)\n    print(n - best)\n"
+ },
+ "2285A": {
+  "idea": "Put i at position i. Then the product is i times i, which is composite for every i from 2 up. Only position 1 is broken, and swapping it with position 4 repairs it.",
+  "steps": [
+   "If n is below 4, print -1.",
+   "Otherwise start with 1, 2, 3, ..., n.",
+   "Swap the numbers at positions 1 and 4, and print the row."
+  ],
+  "why": "At position 1 the product is just p1, so p1 must be composite, and the smallest composite number is 4. After the swap, position 1 gives 1 times 4 and position 4 gives 4 times 1, both 4. All others are squares.",
+  "time": "One pass over n numbers.",
+  "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    int t;\n    cin >> t;\n    while (t--) {\n        int n;\n        cin >> n;\n        if (n < 4) {                 // no composite number to put first\n            cout << -1 << \"\\n\";\n            continue;\n        }\n        vector<int> p(n + 1);\n        for (int i = 1; i <= n; i++) p[i] = i;\n        swap(p[1], p[4]);\n        for (int i = 1; i <= n; i++) cout << p[i] << \" \";\n        cout << \"\\n\";\n    }\n}\n",
+  "python": "import sys\ninput = sys.stdin.readline\n\nfor _ in range(int(input())):\n    n = int(input())\n    if n < 4:                        # no composite number to put first\n        print(-1)\n        continue\n    p = list(range(1, n + 1))\n    p[0], p[3] = p[3], p[0]          # swap positions 1 and 4\n    print(*p)\n"
+ },
+ "2292A": {
+  "idea": "There are at most 22 slices, so you can simply act it out: walk around the toast once for each kind of berry and mark the slices.",
+  "steps": [
+   "Make one array for strawberries and one for blueberries, all empty.",
+   "Start at slice 0, mark it, move a slices on (modulo l), and stop when you land on a marked slice.",
+   "Do the same with b in the other array.",
+   "Count the slices that are marked in both."
+  ],
+  "why": "It does exactly what the question describes. There is a formula too: stepping by a reaches the multiples of gcd(a, l), so the answer is l divided by lcm(gcd(a, l), gcd(b, l)).",
+  "time": "At most 22 steps per walk and 10,000 tests, so well under a million steps.",
+  "code": "#include <bits/stdc++.h>\nusing namespace std;\n\n// marks every slice you reach from 0 with this step\nvector<bool> walk(int l, int step) {\n    vector<bool> marked(l, false);\n    for (int pos = 0; !marked[pos]; pos = (pos + step) % l) marked[pos] = true;\n    return marked;\n}\n\nint main() {\n    int t;\n    cin >> t;\n    while (t--) {\n        int l, a, b;\n        cin >> l >> a >> b;\n        vector<bool> straw = walk(l, a), blue = walk(l, b);\n        int both = 0;\n        for (int i = 0; i < l; i++)\n            if (straw[i] && blue[i]) both++;\n        cout << both << \"\\n\";\n    }\n}\n",
+  "python": "import sys\ninput = sys.stdin.readline\n\ndef walk(l, step):\n    \"\"\"All slices you reach from 0 with this step.\"\"\"\n    marked = set()\n    pos = 0\n    while pos not in marked:\n        marked.add(pos)\n        pos = (pos + step) % l\n    return marked\n\n\nfor _ in range(int(input())):\n    l, a, b = map(int, input().split())\n    print(len(walk(l, a) & walk(l, b)))\n"
+ },
+ "2292B": {
+  "idea": "If you make g glasses, use the g times k least tasty fruits for them and eat the rest. Only g is left to choose, so try every possible g.",
+  "steps": [
+   "Sort the fruits from least to most tasty.",
+   "Start with g = 0: you eat everything.",
+   "For each next glass, take away the next k fruits from what you eat and add p.",
+   "Keep the best total you see."
+  ],
+  "why": "For a fixed g the juice always gives g times p, so you want to lose as little taste as possible. That means giving up the smallest values.",
+  "time": "Sorting takes n log n and the loop n steps, with n at most 200,000 in total. The sums need long long.",
+  "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    int t;\n    cin >> t;\n    while (t--) {\n        int n, k;\n        long long p;\n        cin >> n >> k >> p;\n        vector<long long> a(n);\n        for (auto &x : a) cin >> x;\n        sort(a.begin(), a.end());\n\n        long long joy = accumulate(a.begin(), a.end(), 0LL);   // no juice\n        long long best = joy;\n        for (int used = 0; used + k <= n; used += k) {         // one more glass\n            for (int i = used; i < used + k; i++) joy -= a[i];\n            joy += p;\n            best = max(best, joy);\n        }\n        cout << best << \"\\n\";\n    }\n}\n",
+  "python": "import sys\ninput = sys.stdin.readline\n\nfor _ in range(int(input())):\n    n, k, p = map(int, input().split())\n    a = sorted(map(int, input().split()))\n    joy = sum(a)                     # no juice\n    best = joy\n    for used in range(0, n - k + 1, k):          # one more glass\n        joy += p - sum(a[used:used + k])\n        best = max(best, joy)\n    print(best)\n"
+ },
+ "2275A": {
+  "idea": "Any point at distance R is fine, so take the easiest one: go R steps to the right.",
+  "steps": [
+   "Read x0, y0 and R.",
+   "Print x0 + R and y0."
+  ],
+  "why": "The point is R away sideways and 0 up or down, so the distance is exactly R.",
+  "time": "One line of work per test.",
+  "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    int t;\n    cin >> t;\n    while (t--) {\n        int x, y, r;\n        cin >> x >> y >> r;\n        cout << x + r << \" \" << y << \"\\n\";\n    }\n}\n",
+  "python": "import sys\ninput = sys.stdin.readline\n\nfor _ in range(int(input())):\n    x, y, r = map(int, input().split())\n    print(x + r, y)\n"
+ },
+ "2275B": {
+  "idea": "The printer's memory is a stack: the last document in is the first one out. Act out the commands and mark each document when it gets printed.",
+  "steps": [
+   "Command 1: push document i on the stack.",
+   "Command 2 with something on the stack: pop the top document and mark it. Document i itself is lost.",
+   "Command 2 with an empty stack: mark document i.",
+   "Command 3: mark document i.",
+   "At the end, print every document without a mark."
+  ],
+  "why": "It follows the rules of the printer exactly. The trap is command 2 with a full memory: an older document comes out and document i is never printed.",
+  "time": "Each document goes on and off the stack at most once, so it's n steps.",
+  "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    int t;\n    cin >> t;\n    while (t--) {\n        int n;\n        string s;\n        cin >> n >> s;\n        vector<int> memory;                 // used as a stack\n        vector<bool> printed(n + 1, false);\n        for (int i = 1; i <= n; i++) {\n            char command = s[i - 1];\n            if (command == '1') {\n                memory.push_back(i);\n            } else if (command == '2' && !memory.empty()) {\n                printed[memory.back()] = true;   // an older document comes out\n                memory.pop_back();\n            } else {\n                printed[i] = true;\n            }\n        }\n        vector<int> lost;\n        for (int i = 1; i <= n; i++)\n            if (!printed[i]) lost.push_back(i);\n        cout << lost.size() << \"\\n\";\n        for (int x : lost) cout << x << \" \";\n        cout << \"\\n\";\n    }\n}\n",
+  "python": "import sys\ninput = sys.stdin.readline\n\nfor _ in range(int(input())):\n    n = int(input())\n    s = input().strip()\n    memory = []                      # used as a stack\n    printed = [False] * (n + 1)\n    for i, command in enumerate(s, 1):\n        if command == \"1\":\n            memory.append(i)\n        elif command == \"2\" and memory:\n            printed[memory.pop()] = True     # an older document comes out\n        else:\n            printed[i] = True\n    lost = [i for i in range(1, n + 1) if not printed[i]]\n    print(len(lost))\n    print(*lost)\n"
+ },
+ "2278A": {
+  "idea": "Equal letters above and below cancel, so the order doesn't matter. Only how often each letter appears counts.",
+  "steps": [
+   "Count the letters of p up and the letters of q down, in the same 26 counters.",
+   "The counters for s, i and x must be exactly 1.",
+   "All other counters must be exactly 0.",
+   "If all 26 fit, print YES, otherwise NO."
+  ],
+  "why": "After cancelling, a positive counter is a letter that stays on top and a negative one is stuck at the bottom. Exactly s, i and x may stay on top.",
+  "time": "About 200 letters per test.",
+  "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    int t;\n    cin >> t;\n    while (t--) {\n        int n, m;\n        string p, q;\n        cin >> n >> m >> p >> q;\n        vector<int> left(26, 0);\n        for (char c : p) left[c - 'a']++;\n        for (char c : q) left[c - 'a']--;\n        bool ok = true;\n        for (int i = 0; i < 26; i++) {\n            char c = 'a' + i;\n            int want = (c == 's' || c == 'i' || c == 'x') ? 1 : 0;\n            if (left[i] != want) ok = false;\n        }\n        cout << (ok ? \"YES\" : \"NO\") << \"\\n\";\n    }\n}\n",
+  "python": "import sys\nfrom collections import Counter\n\ninput = sys.stdin.readline\n\nfor _ in range(int(input())):\n    input()                          # the lengths, not needed\n    left = Counter(input().strip())\n    left.subtract(input().strip())   # equal letters cancel\n    ok = all(count == (1 if c in \"six\" else 0) for c, count in left.items())\n    ok = ok and all(left[c] == 1 for c in \"six\")\n    print(\"YES\" if ok else \"NO\")\n"
+ },
+ "2278B": {
+  "idea": "If Bob plays the same move every round, the order of Alice's moves doesn't matter. One of the three moves always works.",
+  "steps": [
+   "All Rock: Bob wins y times and loses z times.",
+   "All Scissors: he wins z times and loses x times.",
+   "All Paper: he wins x times and loses y times.",
+   "Print the move that wins at least as often as it loses, x + y + z times."
+  ],
+  "why": "The three results are y - z, z - x and x - y. Added together they give 0, so they can't all be negative.",
+  "time": "One comparison, then printing at most 300 letters.",
+  "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    int t;\n    cin >> t;\n    while (t--) {\n        int x, y, z;                 // Alice's Rocks, Scissors and Papers\n        cin >> x >> y >> z;\n        char move;\n        if (y >= z) move = 'R';\n        else if (z >= x) move = 'S';\n        else move = 'P';\n        cout << string(x + y + z, move) << \"\\n\";\n    }\n}\n",
+  "python": "import sys\ninput = sys.stdin.readline\n\nfor _ in range(int(input())):\n    x, y, z = map(int, input().split())      # Alice's Rocks, Scissors and Papers\n    if y >= z:\n        move = \"R\"\n    elif z >= x:\n        move = \"S\"\n    else:\n        move = \"P\"\n    print(move * (x + y + z))\n"
+ },
+ "2266A": {
+  "idea": "The fewest weak people means the most people who solved all three. That can't be more than the smallest of the three numbers.",
+  "steps": [
+   "Find the smallest of a1, a2 and a3.",
+   "Print n minus that number."
+  ],
+  "why": "Everyone who solved all three also solved the problem with the fewest solvers. And you can always let those same people solve the other two as well, so the limit is reached.",
+  "time": "One line of work per test.",
+  "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    int t;\n    cin >> t;\n    while (t--) {\n        int n, a, b, c;\n        cin >> n >> a >> b >> c;\n        cout << n - min({a, b, c}) << \"\\n\";\n    }\n}\n",
+  "python": "import sys\ninput = sys.stdin.readline\n\nfor _ in range(int(input())):\n    n = int(input())\n    a = list(map(int, input().split()))\n    print(n - min(a))\n"
+ },
+ "2266B": {
+  "idea": "Only the difference d = a - b matters. Alice either takes nothing, or takes all c stones at once. The better of the two is the answer.",
+  "steps": [
+   "Compute d = a - b.",
+   "Taking nothing gives |d|. Taking everything gives |d + c|.",
+   "Print the bigger one."
+  ],
+  "why": "If Bob never takes anything, d can only end between d and d + c, so Alice can't get more than the better end. And she can get it: she takes everything in her first move, or when |d| is better (Bob is ahead), taking stones only helps Bob's lead grow, so he won't.",
+  "time": "One line of work per test. Use long long.",
+  "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    int t;\n    cin >> t;\n    while (t--) {\n        long long a, b, c;\n        cin >> a >> b >> c;\n        long long d = a - b;\n        cout << max(llabs(d), llabs(d + c)) << \"\\n\";\n    }\n}\n",
+  "python": "import sys\ninput = sys.stdin.readline\n\nfor _ in range(int(input())):\n    a, b, c = map(int, input().split())\n    d = a - b\n    print(max(abs(d), abs(d + c)))\n"
+ },
+ "2290A": {
+  "idea": "One pile gives a stone, one gets it, and one isn't touched. All three must end as big as the untouched pile, and since a ≤ b ≤ c, that is b.",
+  "steps": [
+   "The smallest pile must be one too small: a = b - 1.",
+   "The biggest pile must be one too big: c = b + 1.",
+   "If both are true print YES, otherwise NO."
+  ],
+  "why": "The move changes two piles by exactly 1, so before it they must be one below and one above the third. Three equal piles are a NO, because the move is not optional.",
+  "time": "Two comparisons per test.",
+  "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    int t;\n    cin >> t;\n    while (t--) {\n        int a, b, c;\n        cin >> a >> b >> c;\n        bool ok = (a == b - 1 && c == b + 1);\n        cout << (ok ? \"YES\" : \"NO\") << \"\\n\";\n    }\n}\n",
+  "python": "import sys\ninput = sys.stdin.readline\n\nfor _ in range(int(input())):\n    a, b, c = map(int, input().split())\n    print(\"YES\" if a == b - 1 and c == b + 1 else \"NO\")\n"
+ },
+ "2290B": {
+  "idea": "Act out the pen. You never have a real choice: if the color is wrong you must switch, and if it's right you shouldn't.",
+  "steps": [
+   "Start with a red pen and a count of 0.",
+   "Before each letter, compare the pen with the letter. If they differ, count one switch.",
+   "After writing a letter the pen has the other color, so set it to the opposite of the letter you just wrote."
+  ],
+  "why": "Every switch you count is forced, because the letter can't be written without it. So no other way needs fewer.",
+  "time": "One pass over at most 100 letters per test.",
+  "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    int t;\n    cin >> t;\n    while (t--) {\n        int n;\n        string s;\n        cin >> n >> s;\n        char pen = 'R';\n        int switches = 0;\n        for (char letter : s) {\n            if (pen != letter) switches++;\n            pen = (letter == 'R') ? 'B' : 'R';   // it flips after writing\n        }\n        cout << switches << \"\\n\";\n    }\n}\n",
+  "python": "import sys\ninput = sys.stdin.readline\n\nfor _ in range(int(input())):\n    input()                          # the length, not needed\n    pen = \"R\"\n    switches = 0\n    for letter in input().strip():\n        if pen != letter:\n            switches += 1\n        pen = \"B\" if letter == \"R\" else \"R\"  # it flips after writing\n    print(switches)\n"
+ },
+ "2290C": {
+  "idea": "Each height can be seen at most twice: once from the left and once from the right. A mountain shape reaches that for every height at the same time.",
+  "steps": [
+   "Count how often each height appears.",
+   "The best number is the sum of min(count, 2) over all heights.",
+   "Left side, going up: for every height below the tallest, put all copies except one (or the only copy).",
+   "Middle: all copies of the tallest.",
+   "Right side, going down: the one copy you kept back of each height that appears at least twice."
+  ],
+  "why": "From one end the visible books get strictly taller, so a height shows up at most once per end. In the mountain, the first copy of each height is visible from the left and the copy on the right side is visible from the right. For the tallest, that's its first and its last copy.",
+  "time": "Sorting inside the map takes n log n, with n at most 200,000 in total.",
+  "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    int t;\n    cin >> t;\n    while (t--) {\n        int n;\n        cin >> n;\n        map<int, int> copies;            // height -> how many, sorted by height\n        for (int i = 0; i < n; i++) {\n            int h;\n            cin >> h;\n            copies[h]++;\n        }\n        int tallest = copies.rbegin()->first;\n        int visible = 0;\n        vector<int> row, right;\n        for (auto [height, cnt] : copies) {\n            visible += min(cnt, 2);\n            int onLeft = cnt;\n            if (height != tallest && cnt >= 2) {\n                onLeft = cnt - 1;        // keep one back for the right side\n                right.push_back(height);\n            }\n            for (int i = 0; i < onLeft; i++) row.push_back(height);\n        }\n        reverse(right.begin(), right.end());\n        row.insert(row.end(), right.begin(), right.end());\n\n        cout << visible << \"\\n\";\n        for (int h : row) cout << h << \" \";\n        cout << \"\\n\";\n    }\n}\n",
+  "python": "import sys\nfrom collections import Counter\n\ninput = sys.stdin.readline\n\nfor _ in range(int(input())):\n    input()                          # the number of books, not needed\n    copies = Counter(map(int, input().split()))\n    heights = sorted(copies)\n    row = []\n    right = []\n    visible = 0\n    for h in heights:\n        count = copies[h]\n        visible += min(count, 2)\n        if h != heights[-1] and count >= 2:\n            right.append(h)          # keep one back for the right side\n            count -= 1\n        row += [h] * count\n    row += right[::-1]\n    print(visible)\n    print(*row)\n"
+ }
+}
